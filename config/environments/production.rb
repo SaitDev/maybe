@@ -108,5 +108,5 @@ Rails.application.configure do
   # config.host_authorization = { exclude: ->(request) { request.path == "/up" } }
 
   # set REDIS_URL for Sidekiq to use Redis
-  config.active_job.queue_adapter = :sidekiq
+  config.active_job.queue_adapter = ENV["DISABLE_REDIS"] == "true" ? :async : :sidekiq
 end

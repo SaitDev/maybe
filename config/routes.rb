@@ -1,5 +1,7 @@
-require "sidekiq/web"
-require "sidekiq/cron/web"
+if ENV["DISABLE_REDIS"] != "true"
+  require "sidekiq/web"
+  require "sidekiq/cron/web"
+end
 
 Rails.application.routes.draw do
   use_doorkeeper
@@ -12,8 +14,10 @@ Rails.application.routes.draw do
 
   mount Lookbook::Engine, at: "/design-system"
 
-  # Uses basic auth - see config/initializers/sidekiq.rb
-  mount Sidekiq::Web => "/sidekiq"
+  if ENV["DISABLE_REDIS"] != "true"
+    # Uses basic auth - see config/initializers/sidekiq.rb
+    mount Sidekiq::Web => "/sidekiq"
+  end
 
   # AI chats
   resources :chats do
